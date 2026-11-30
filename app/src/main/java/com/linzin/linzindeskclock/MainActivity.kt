@@ -4466,7 +4466,7 @@ fun SideDateWidget(
     ) {
         val containerWidth = maxWidth
         val scale = (maxHeight / 360.dp).coerceIn(1.0f, 1.85f)
-        val horizontalPad = (18.dp * scale).coerceAtMost(36.dp)
+        val horizontalPad = (6.dp * scale).coerceAtMost(14.dp)
 
         val maxEventsToShow = when {
             maxHeight < 280.dp -> 1
@@ -4493,8 +4493,7 @@ fun SideDateWidget(
             // 1. 頂部日期區塊（依據是否有行程自動切換單行 / 雙行排版）
             // =========================================================
             if (hasEvents) {
-                // 👉 有行程：收納成一行 "Sun Nov 8"，字體等大，騰出空間給下方的行程卡片
-                val singleLineFontSize = (22f * scale).sp
+                val singleLineFontSize = (15f * scale).sp
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(bottom = 4.dp * scale)
@@ -4504,46 +4503,74 @@ fun SideDateWidget(
                         color = colorThu,
                         fontSize = singleLineFontSize,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Clip,
                         style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
                     )
-                    Spacer(modifier = Modifier.width(6.dp * scale))
+                    Spacer(modifier = Modifier.width(3.dp * scale))
                     Text(
                         text = monthShortStr,
                         color = Color.White,
                         fontSize = singleLineFontSize,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Clip,
                         style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
                     )
-                    Spacer(modifier = Modifier.width(6.dp * scale))
+                    Spacer(modifier = Modifier.width(3.dp * scale))
                     Text(
                         text = dayOfMonthStr,
                         color = Color.White,
                         fontSize = singleLineFontSize,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Clip,
                         style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
                     )
                 }
             } else {
-                // 👉 無行程：維持原有的雙行制大日期排版
-                Column {
-                    val headerFontSize = (27f * scale).sp
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = dayOfWeekStr,
-                            color = colorThu,
-                            fontSize = headerFontSize,
-                            fontWeight = FontWeight.Bold,
-                            style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                        )
-                        Spacer(modifier = Modifier.width(8.dp * scale))
-                        Text(
-                            text = monthShortStr,
-                            color = Color.White,
-                            fontSize = headerFontSize,
-                            fontWeight = FontWeight.Bold,
-                            style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                        )
-                    }
+                val singleLineFontSize = (15f * scale).sp
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(bottom = 4.dp * scale)
+                ) {
+                    Text(
+                        text = dayOfWeekStr,
+                        color = colorThu,
+                        fontSize = singleLineFontSize,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Clip,
+                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                    )
+                    Spacer(modifier = Modifier.width(3.dp * scale))
+                    Text(
+                        text = monthShortStr,
+                        color = Color.White,
+                        fontSize = singleLineFontSize,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Clip,
+                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                    )
+                    Spacer(modifier = Modifier.width(3.dp * scale))
+                    Text(
+                        text = dayOfMonthStr,
+                        color = Color.White,
+                        fontSize = singleLineFontSize,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Clip,
+                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                    )
+                }
+            }
 
                     val digitSize = (72f * scale).sp
                     Text(

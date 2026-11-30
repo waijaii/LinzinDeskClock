@@ -1908,7 +1908,7 @@ private fun LayoutPreviewCard(
                             Box(
                                 modifier = Modifier
                                     .fillMaxHeight()
-                                    .weight(0.40f)
+                                    .weight(0.22f)
                                     .clip(RoundedCornerShape(2.dp))
                                     .background(Color(0xFF81C7D4))
                             )
@@ -1916,7 +1916,7 @@ private fun LayoutPreviewCard(
                             Column(
                                 modifier = Modifier
                                     .fillMaxHeight()
-                                    .weight(0.60f),
+                                    .weight(0.78f),
                                 verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
                                 Box(
@@ -4464,7 +4464,6 @@ fun SideDateWidget(
             .fillMaxSize()
             .background(Color.Black)
     ) {
-        val containerWidth = maxWidth
         val scale = (maxHeight / 360.dp).coerceIn(1.0f, 1.85f)
         val horizontalPad = (6.dp * scale).coerceAtMost(14.dp)
 
@@ -4480,119 +4479,53 @@ fun SideDateWidget(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(
-                    horizontal = horizontalPad,
-                    vertical = when {
-                        hasEvents -> 10.dp * scale
-                        else -> 14.dp * scale
-                    }
-                ),
+                .padding(horizontal = horizontalPad, vertical = 8.dp * scale),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // =========================================================
-            // 1. 頂部日期區塊（依據是否有行程自動切換單行 / 雙行排版）
-            // =========================================================
-            if (hasEvents) {
-                val singleLineFontSize = (15f * scale).sp
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(bottom = 4.dp * scale)
-                ) {
-                    Text(
-                        text = dayOfWeekStr,
-                        color = colorThu,
-                        fontSize = singleLineFontSize,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Clip,
-                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                    )
-                    Spacer(modifier = Modifier.width(3.dp * scale))
-                    Text(
-                        text = monthShortStr,
-                        color = Color.White,
-                        fontSize = singleLineFontSize,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Clip,
-                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                    )
-                    Spacer(modifier = Modifier.width(3.dp * scale))
-                    Text(
-                        text = dayOfMonthStr,
-                        color = Color.White,
-                        fontSize = singleLineFontSize,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Clip,
-                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                    )
-                }
-            } else {
-                val singleLineFontSize = (15f * scale).sp
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(bottom = 4.dp * scale)
-                ) {
-                    Text(
-                        text = dayOfWeekStr,
-                        color = colorThu,
-                        fontSize = singleLineFontSize,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Clip,
-                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                    )
-                    Spacer(modifier = Modifier.width(3.dp * scale))
-                    Text(
-                        text = monthShortStr,
-                        color = Color.White,
-                        fontSize = singleLineFontSize,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Clip,
-                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                    )
-                    Spacer(modifier = Modifier.width(3.dp * scale))
-                    Text(
-                        text = dayOfMonthStr,
-                        color = Color.White,
-                        fontSize = singleLineFontSize,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Clip,
-                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                    )
-                }
+            // 頂部日期（強制單行）
+            val dateFontSize = (20f * scale).sp
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(bottom = 4.dp * scale)
+            ) {
+                Text(
+                    text = dayOfWeekStr,
+                    color = colorThu,
+                    fontSize = dateFontSize,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Clip,
+                    style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                )
+                Spacer(modifier = Modifier.width(3.dp * scale))
+                Text(
+                    text = monthShortStr,
+                    color = Color.White,
+                    fontSize = dateFontSize,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Clip,
+                    style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                )
+                Spacer(modifier = Modifier.width(3.dp * scale))
+                Text(
+                    text = dayOfMonthStr,
+                    color = Color.White,
+                    fontSize = dateFontSize,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Clip,
+                    style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                )
             }
 
-                    val digitSize = (72f * scale).sp
-                    Text(
-                        text = dayOfMonthStr,
-                        color = Color.White,
-                        fontSize = digitSize,
-                        lineHeight = digitSize,
-                        fontWeight = FontWeight.Bold,
-                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false)),
-                        modifier = Modifier.padding(top = 2.dp * scale)
-                    )
-                }
-            }
-
-            // =========================================================
-            // 2. 中間近期行程卡片
-            // =========================================================
+            // 中間行程
             if (hasEvents) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 2.dp * scale),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp * scale),
                     verticalArrangement = Arrangement.spacedBy(4.dp * scale)
                 ) {
                     visibleEvents.forEach { event ->
@@ -4601,10 +4534,7 @@ fun SideDateWidget(
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape((7 * scale).dp))
                                 .background(Color(0xFF1E1E24))
-                                .padding(
-                                    horizontal = 10.dp * scale,
-                                    vertical = (if (eventCount >= 3) 3.5.dp else 4.5.dp) * scale
-                                ),
+                                .padding(horizontal = 10.dp * scale, vertical = 4.dp * scale),
                             verticalArrangement = Arrangement.spacedBy(1.5.dp * scale)
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -4619,98 +4549,80 @@ fun SideDateWidget(
                                     text = event.timeLabel,
                                     color = colorThu,
                                     fontSize = (9.5f * scale).sp,
-                                    fontWeight = FontWeight.Bold,
-                                    style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                                    fontWeight = FontWeight.Bold
                                 )
                             }
-
                             Text(
                                 text = event.title,
                                 color = Color.White,
                                 fontSize = (11f * scale).sp,
                                 fontWeight = FontWeight.Medium,
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.fillMaxWidth(),
-                                style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
                 }
             }
 
-            // =========================================================
-            // 3. 底部月曆網格
-            // =========================================================
+            // 底部月曆（簡化版，避免 aspectRatio 問題）
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = monthFullStr,
                     color = colorAccent,
                     fontSize = (10f * scale).sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.2.sp,
                     modifier = Modifier.padding(bottom = 3.dp * scale)
                 )
 
-                val availableWidth = containerWidth - (horizontalPad * 2)
-                val cellSize = (availableWidth / 7.6f).coerceIn(16.dp, 32.dp)
-                val cellFontSize = (cellSize.value * 0.52f).sp
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    daysOfWeek.forEach { dayName ->
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    daysOfWeek.forEach { day ->
                         Text(
-                            text = dayName,
-                            color = Color(0xFF8E8E93),
-                            fontSize = (cellFontSize.value * 0.95f).sp,
-                            fontWeight = FontWeight.SemiBold,
+                            text = day,
+                            color = Color(0xFF888888),
+                            fontSize = (9f * scale).sp,
+                            fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.width(cellSize)
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(2.dp * scale))
 
-                val totalCells = ((firstDayOfWeek + maxDay + 6) / 7) * 7
-                for (row in 0 until (totalCells / 7)) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = (0.6f * scale).dp),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        for (col in 0 until 7) {
-                            val cellIndex = row * 7 + col
-                            val dayNum = cellIndex - firstDayOfWeek + 1
-
-                            if (dayNum in 1..maxDay) {
-                                val isToday = (dayNum == currentDay)
+                val totalCells = firstDayOfWeek + maxDay
+                val rows = (totalCells + 6) / 7
+                Column(verticalArrangement = Arrangement.spacedBy(1.dp * scale)) {
+                    for (row in 0 until rows) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            for (col in 0 until 7) {
+                                val cellIndex = row * 7 + col
+                                val dayNum = cellIndex - firstDayOfWeek + 1
                                 Box(
                                     modifier = Modifier
-                                        .size(cellSize)
-                                        .then(
-                                            if (isToday) Modifier.border(
-                                                width = (1.2f * scale).dp,
-                                                color = colorAccent,
-                                                shape = CircleShape
-                                            ) else Modifier
-                                        ),
+                                        .weight(1f)
+                                        .height(18.dp * scale),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(
-                                        text = "$dayNum",
-                                        color = if (isToday) colorAccent else Color.White,
-                                        fontSize = cellFontSize,
-                                        fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
-                                        textAlign = TextAlign.Center,
-                                        style = TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
-                                    )
+                                    if (dayNum in 1..maxDay) {
+                                        val isToday = dayNum == currentDay
+                                        Text(
+                                            text = dayNum.toString(),
+                                            color = if (isToday) Color.Black else Color.White,
+                                            fontSize = (9f * scale).sp,
+                                            fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
+                                            modifier = Modifier
+                                                .background(
+                                                    if (isToday) colorAccent else Color.Transparent,
+                                                    CircleShape
+                                                )
+                                                .padding(horizontal = 2.dp)
+                                        )
+                                    }
                                 }
-                            } else {
-                                Spacer(modifier = Modifier.size(cellSize))
                             }
                         }
                     }
@@ -5287,7 +5199,7 @@ fun AnalogClockFace(
     }
 
     val currentBgColor = when (analogStyleIndex) {
-        0 -> Color(0xFFEED55E)
+        0 -> Color(0xFFE0E0E0)
         1 -> Color(0xFF0D0D11)
         else -> Color(0xFF161413)
     }

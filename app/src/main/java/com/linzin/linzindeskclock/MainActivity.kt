@@ -189,7 +189,8 @@ private val DeskClockColorScheme = darkColorScheme(
 enum class ClockLayoutMode {
     SINGLE,
     DUAL_LEFT_LARGE,
-    DUAL_RIGHT_LARGE
+    DUAL_RIGHT_LARGE,
+    DUAL_WITH_TOP_WIDGET   // 新增：左邊日期 + 右邊上天氣下時鐘
 }
 
 data class HourlyWeather(
@@ -1898,6 +1899,43 @@ private fun LayoutPreviewCard(
                             )
                         }
                     }
+                    ClockLayoutMode.DUAL_WITH_TOP_WIDGET -> {
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            // 左邊窄條（日期）
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxHeight()
+                                    .weight(0.40f)
+                                    .clip(RoundedCornerShape(2.dp))
+                                    .background(Color(0xFF81C7D4))
+                            )
+                            // 右邊：上天氣 + 下時鐘
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxHeight()
+                                    .weight(0.60f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(0.25f)
+                                        .clip(RoundedCornerShape(2.dp))
+                                        .background(Color(0xFF5DAC81))   // 天氣色
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(0.75f)
+                                        .clip(RoundedCornerShape(2.dp))
+                                        .background(Color(0xFF2C2C34))   // 時鐘色
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
@@ -2450,7 +2488,8 @@ fun ClockSettingsDialog(
                     val layoutOptions = listOf(
                         ClockLayoutMode.SINGLE to stringResource(R.string.layout_single),
                         ClockLayoutMode.DUAL_LEFT_LARGE to stringResource(R.string.layout_dual_left),
-                        ClockLayoutMode.DUAL_RIGHT_LARGE to stringResource(R.string.layout_dual_right)
+                        ClockLayoutMode.DUAL_RIGHT_LARGE to stringResource(R.string.layout_dual_right),
+                        ClockLayoutMode.DUAL_WITH_TOP_WIDGET to stringResource(R.string.layout_dual_with_top)
                     )
 
                     layoutOptions.forEach { (mode, label) ->
@@ -4004,6 +4043,80 @@ fun DeskClockScreen(
                             isUiLocked = isUiLocked,
                             modifier = Modifier.fillMaxSize()
                         )
+                    }
+                }
+            }
+            ClockLayoutMode.DUAL_WITH_TOP_WIDGET -> {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    // 左邊：日期／日曆（窄）
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .weight(0.28f)
+                            .background(Color.Black)
+                            .clip(leftPaneShape)
+                    ) {
+                        SideDateWidget(
+                            calendarEvents = calendarEventsList,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+
+                    // 右邊：上天氣 + 下時鐘
+                    Column(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .weight(0.72f),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        // 上面約 25%：天氣
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(0.25f)
+                                .background(Color.Black)
+                                .clip(RoundedCornerShape(24.dp))
+                        ) {
+                            SideWeatherWidget(
+                                weatherEnabled = weatherEnabled,
+                                weatherInfo = weatherInfo,
+                                isRefreshing = isWeatherRefreshing,
+                                onRefresh = {
+                                    if (!isUiLocked && !isWeatherRefreshing) {
+                                        locationTrigger++
+                                    }
+                                },
+                                isFahrenheit = isFahrenheit,
+                                is24Hour = is24Hour,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+
+                        // 下面約 75%：時鐘
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(0.75f)
+                                .background(Color.Black)
+                                .clip(rightPaneShape)
+                        ) {
+                            MainClockSection(
+                                state = mainPagerState,
+                                foldState = foldState,
+                                is24Hour = is24Hour,
+                                showCornerDate = showCornerDate,
+                                showHingeAngle = showHingeAngle,
+                                showBattery = showBattery,
+                                batteryState = batteryState,
+                                isUiLocked = isUiLocked,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
                     }
                 }
             }

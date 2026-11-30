@@ -29,6 +29,7 @@
     <string name="layout_tip_single">單一區塊</string>
     <string name="layout_tip_dual_left">雙區塊 (左大右小)</string>
     <string name="layout_tip_dual_right">雙區塊 (右大左小)</string>
+    <string name="layout_dual_with_top">左右區塊 + 上方天氣（日期 | 天氣+時鐘）</string>
 
     <!-- 非摺疊裝置彩蛋與提示 -->
     <string name="btn_not_foldable">不是大摺疊機？</string>

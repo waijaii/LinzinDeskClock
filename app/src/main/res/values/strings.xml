@@ -28,6 +28,7 @@
     <string name="layout_tip_single">Full Screen</string>
     <string name="layout_tip_dual_left">Split (Left Large)</string>
     <string name="layout_tip_dual_right">Split (Right Large)</string>
+    <string name="layout_dual_with_top">Dual + Top Widget (Date | Weather + Clock)</string>
 
     <!-- Non-foldable Easter Egg & Dialog -->
     <string name="btn_not_foldable">Not a book-style foldable?</string>
